@@ -1,0 +1,6 @@
+name = "CoverCity"
+version = "1.0.0"
+defaultTargets = ["CoverCity"]
+
+[[lean_lib]]
+name = "CoverCity"

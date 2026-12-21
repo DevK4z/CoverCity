@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "covercity-api"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["covercity-core", "fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2.6", "reportlab>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "mypy"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/covercity_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../core/src"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+mypy_path = "../core/src"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["reportlab.*", "scipy.*"]
+ignore_missing_imports = true

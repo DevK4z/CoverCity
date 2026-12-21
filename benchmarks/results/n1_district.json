@@ -1,0 +1,800 @@
+{
+ "machine": {
+  "cpu": "Apple M3 Pro",
+  "os": "macOS-27.3-arm64-arm-64bit",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "seed": 20260401,
+ "smoke": false,
+ "n_cells": 6180,
+ "n_candidates": 318,
+ "radius_s": 180.0,
+ "time_limit_s": 120.0,
+ "nominal_vs_robust": [
+  {
+   "budget": 40,
+   "nominal": {
+    "status": "optimal",
+    "selected_stations": [
+     4,
+     36,
+     80,
+     177,
+     200
+    ],
+    "objective": 158738.74670000002,
+    "lb": 158738.74670000002,
+    "ub": 158738.74670000002,
+    "gap": 0.0,
+    "runtime_ms": 644.0997090103338,
+    "solver_info": "HiGHS (scipy 1.18.1); 4101 biến, 3784 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 40.0,
+    "guarantee": "optimal"
+   },
+   "robust": {
+    "status": "optimal",
+    "selected_stations": [
+     14,
+     27,
+     64,
+     177,
+     261
+    ],
+    "objective": 151328.74460000003,
+    "lb": 151328.74460000003,
+    "ub": 151328.74460000006,
+    "gap": 1.923218918762754e-16,
+    "runtime_ms": 55138.76000000164,
+    "solver_info": "HiGHS (scipy 1.18.1); 4101 biến, 3786 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 40.0,
+    "guarantee": "optimal"
+   },
+   "nominal_coverage": [
+    0.5397329215376411,
+    0.5536003036400773,
+    0.5134873812362445
+   ],
+   "robust_coverage": [
+    0.5164486173046068,
+    0.5251544788154999,
+    0.5145379316994271
+   ],
+   "worst_case_gain": 0.0010505504631825868,
+   "price_of_robustness": 0.023284304233034292
+  },
+  {
+   "budget": 60,
+   "nominal": {
+    "status": "optimal",
+    "selected_stations": [
+     4,
+     36,
+     59,
+     80,
+     177,
+     181,
+     200,
+     206
+    ],
+    "objective": 195337.85080000001,
+    "lb": 195337.85080000001,
+    "ub": 195345.62518802506,
+    "gap": 3.979970084246017e-05,
+    "runtime_ms": 15860.046292000334,
+    "solver_info": "HiGHS (scipy 1.18.1); 4101 biến, 3784 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 60.0,
+    "guarantee": "optimal"
+   },
+   "robust": {
+    "status": "optimal",
+    "selected_stations": [
+     14,
+     27,
+     36,
+     64,
+     128,
+     137,
+     175,
+     261
+    ],
+    "objective": 193710.81510000004,
+    "lb": 193710.81510000004,
+    "ub": 193710.8151000002,
+    "gap": 9.014622268263957e-16,
+    "runtime_ms": 67103.9582079975,
+    "solver_info": "HiGHS (scipy 1.18.1); 4101 biến, 3786 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 60.0,
+    "guarantee": "optimal"
+   },
+   "nominal_coverage": [
+    0.6641747594140973,
+    0.6620333831324245,
+    0.6260285497294634
+   ],
+   "robust_coverage": [
+    0.6586426209156961,
+    0.6663252930417337,
+    0.6588355448474744
+   ],
+   "worst_case_gain": 0.03261407118623272,
+   "price_of_robustness": 0.0055321384984011734
+  },
+  {
+   "budget": 80,
+   "nominal": {
+    "status": "optimal",
+    "selected_stations": [
+     3,
+     27,
+     36,
+     64,
+     98,
+     128,
+     137,
+     177,
+     181,
+     261
+    ],
+    "objective": 222488.96020000003,
+    "lb": 222488.96020000003,
+    "ub": 222490.34954070498,
+    "gap": 6.244537723122696e-06,
+    "runtime_ms": 5789.824874998885,
+    "solver_info": "HiGHS (scipy 1.18.1); 4101 biến, 3784 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 80.0,
+    "guarantee": "optimal"
+   },
+   "robust": {
+    "status": "optimal",
+    "selected_stations": [
+     11,
+     27,
+     36,
+     64,
+     98,
+     128,
+     137,
+     147,
+     179,
+     261
+    ],
+    "objective": 219055.80949999997,
+    "lb": 219055.80949999997,
+    "ub": 219074.18919999953,
+    "gap": 8.390418880698003e-05,
+    "runtime_ms": 31372.894625004847,
+    "solver_info": "HiGHS (scipy 1.18.1); 4101 biến, 3786 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 80.0,
+    "guarantee": "optimal"
+   },
+   "nominal_coverage": [
+    0.756492154530901,
+    0.7522241893902074,
+    0.7306837481702232
+   ],
+   "robust_coverage": [
+    0.7463476445719563,
+    0.7527958018049087,
+    0.7448189928807066
+   ],
+   "worst_case_gain": 0.014135244710483441,
+   "price_of_robustness": 0.01014450995894467
+  },
+  {
+   "budget": 100,
+   "nominal": {
+    "status": "optimal",
+    "selected_stations": [
+     3,
+     11,
+     14,
+     27,
+     36,
+     59,
+     71,
+     137,
+     177,
+     181,
+     239,
+     271
+    ],
+    "objective": 244140.06600000008,
+    "lb": 244140.06600000008,
+    "ub": 244140.0660000021,
+    "gap": 8.22545981254312e-15,
+    "runtime_ms": 5615.43974999222,
+    "solver_info": "HiGHS (scipy 1.18.1); 4101 biến, 3784 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 100.0,
+    "guarantee": "optimal"
+   },
+   "robust": {
+    "status": "optimal",
+    "selected_stations": [
+     3,
+     11,
+     27,
+     36,
+     59,
+     71,
+     98,
+     137,
+     177,
+     202,
+     261,
+     271
+    ],
+    "objective": 239431.28810000003,
+    "lb": 239431.28810000003,
+    "ub": 239438.8378699388,
+    "gap": 3.153209423333465e-05,
+    "runtime_ms": 14988.320832999307,
+    "solver_info": "HiGHS (scipy 1.18.1); 4101 biến, 3786 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 100.0,
+    "guarantee": "optimal"
+   },
+   "nominal_coverage": [
+    0.8301088034643815,
+    0.8246453219220593,
+    0.804333201787609
+   ],
+   "robust_coverage": [
+    0.8140983302455017,
+    0.8180172432225638,
+    0.8141559460151886
+   ],
+   "worst_case_gain": 0.00976512845789268,
+   "price_of_robustness": 0.016010473218879828
+  }
+ ],
+ "greedy": [
+  {
+   "budget": 40,
+   "mode": "nominal",
+   "lb": 155153.72050000002,
+   "ratio_to_milp_lb": 0.9774155568534548,
+   "certified_ratio": 0.9774155568534548,
+   "own_gap": 0.3000587136997078,
+   "ms": {
+    "median": 14.358291999087669,
+    "q1": 14.343749993713573,
+    "q3": 14.491125009953976,
+    "iqr": 0.14737501624040306,
+    "n": 9
+   }
+  },
+  {
+   "budget": 40,
+   "mode": "robust",
+   "lb": 151019.7713,
+   "ratio_to_milp_lb": 0.9979582643018897,
+   "certified_ratio": 0.9979582643018895,
+   "own_gap": 0.2321179969298528,
+   "ms": {
+    "median": 26.162082998780534,
+    "q1": 26.13683301024139,
+    "q3": 26.347582999733277,
+    "iqr": 0.2107499894918874,
+    "n": 9
+   }
+  },
+  {
+   "budget": 60,
+   "mode": "nominal",
+   "lb": 192189.4499,
+   "ratio_to_milp_lb": 0.983882279409209,
+   "certified_ratio": 0.9838431227472478,
+   "own_gap": 0.3337525404050305,
+   "ms": {
+    "median": 15.81324999278877,
+    "q1": 15.748916994198225,
+    "q3": 15.8205000043381,
+    "iqr": 0.07158301013987511,
+    "n": 9
+   }
+  },
+  {
+   "budget": 60,
+   "mode": "robust",
+   "lb": 190881.32269999996,
+   "ratio_to_milp_lb": 0.9853932141138356,
+   "certified_ratio": 0.9853932141138347,
+   "own_gap": 0.3046501990299523,
+   "ms": {
+    "median": 36.47929200087674,
+    "q1": 36.41991699987557,
+    "q3": 36.666792002506554,
+    "iqr": 0.24687500263098627,
+    "n": 9
+   }
+  },
+  {
+   "budget": 80,
+   "mode": "nominal",
+   "lb": 214301.84300000002,
+   "ratio_to_milp_lb": 0.9632021418382268,
+   "certified_ratio": 0.9631961271236762,
+   "own_gap": 0.3127569487066743,
+   "ms": {
+    "median": 16.87083300203085,
+    "q1": 16.790749999927357,
+    "q3": 17.079166995245032,
+    "iqr": 0.2884169953176752,
+    "n": 9
+   }
+  },
+  {
+   "budget": 80,
+   "mode": "robust",
+   "lb": 211903.64160000006,
+   "ratio_to_milp_lb": 0.9673500195391992,
+   "certified_ratio": 0.9672688616300058,
+   "own_gap": 0.2770983227374587,
+   "ms": {
+    "median": 44.22616699594073,
+    "q1": 44.20770800788887,
+    "q3": 44.27375001250766,
+    "iqr": 0.06604200461879373,
+    "n": 9
+   }
+  },
+  {
+   "budget": 100,
+   "mode": "nominal",
+   "lb": 234904.04610000007,
+   "ratio_to_milp_lb": 0.9621691758697238,
+   "certified_ratio": 0.962169175869716,
+   "own_gap": 0.26539805034018127,
+   "ms": {
+    "median": 18.218083001556806,
+    "q1": 18.075457992381416,
+    "q3": 18.299708011909388,
+    "iqr": 0.22425001952797174,
+    "n": 9
+   }
+  },
+  {
+   "budget": 100,
+   "mode": "robust",
+   "lb": 233612.13960000002,
+   "ratio_to_milp_lb": 0.9756959562545994,
+   "certified_ratio": 0.9756651914878413,
+   "own_gap": 0.24762940531343838,
+   "ms": {
+    "median": 62.66791699454188,
+    "q1": 62.6288749917876,
+    "q3": 62.88133301131893,
+    "iqr": 0.25245801953133196,
+    "n": 9
+   }
+  }
+ ],
+ "budget_curve": [
+  {
+   "budget": 0,
+   "n_stations": 0,
+   "coverage": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gap": 0.0
+  },
+  {
+   "budget": 20,
+   "n_stations": 2,
+   "coverage": [
+    0.29992215200672007,
+    0.3269073125508937,
+    0.30472707835066726
+   ],
+   "gap": 0.08673703340088595
+  },
+  {
+   "budget": 40,
+   "n_stations": 5,
+   "coverage": [
+    0.5397329215376411,
+    0.5536003036400773,
+    0.5134873812362445
+   ],
+   "gap": 0.2321179969298528
+  },
+  {
+   "budget": 60,
+   "n_stations": 8,
+   "coverage": [
+    0.6590848898733108,
+    0.6627176895701521,
+    0.6490219769001431
+   ],
+   "gap": 0.3046501990299523
+  },
+  {
+   "budget": 80,
+   "n_stations": 9,
+   "coverage": [
+    0.7205006587420237,
+    0.7318197787758591,
+    0.7205445970409391
+   ],
+   "gap": 0.2770983227374587
+  },
+  {
+   "budget": 100,
+   "n_stations": 13,
+   "coverage": [
+    0.8098786673974909,
+    0.8092230993091237,
+    0.7943124582668467
+   ],
+   "gap": 0.24762940531343838
+  },
+  {
+   "budget": 120,
+   "n_stations": 14,
+   "coverage": [
+    0.8661037197875037,
+    0.8741868884744175,
+    0.8631878531411789
+   ],
+   "gap": 0.1717429926241783
+  },
+  {
+   "budget": 160,
+   "n_stations": 19,
+   "coverage": [
+    0.9140179779859374,
+    0.9184355346097058,
+    0.9138963766288475
+   ],
+   "gap": 0.13296333020257675
+  },
+  {
+   "budget": 200,
+   "n_stations": 25,
+   "coverage": [
+    0.9562242468643989,
+    0.9583393395982343,
+    0.951493453618958
+   ],
+   "gap": 0.06470602673866596
+  },
+  {
+   "budget": 260,
+   "n_stations": 32,
+   "coverage": [
+    0.9763201375025935,
+    0.977130945533063,
+    0.974086832304278
+   ],
+   "gap": 0.032765791750158944
+  }
+ ],
+ "variants": [
+  {
+   "variant": "gốc",
+   "method": "greedy",
+   "result": {
+    "status": "feasible",
+    "selected_stations": [
+     4,
+     36,
+     59,
+     80,
+     128,
+     137,
+     142,
+     175,
+     200,
+     261
+    ],
+    "objective": 214301.84300000002,
+    "lb": 214301.84300000002,
+    "ub": 281326.2335188968,
+    "gap": 0.3127569487066743,
+    "runtime_ms": 16.869665996637195,
+    "solver_info": "greedy-budget(seed=0)",
+    "stop_reason": "no_candidate",
+    "total_cost": 77.0,
+    "guarantee": "1-1/sqrt(e)"
+   },
+   "covered": 0.7286548635279787,
+   "double": 0.19065792398197148,
+   "jaccard_sum": 1.5020118466473977
+  },
+  {
+   "variant": "gốc",
+   "method": "milp",
+   "result": {
+    "status": "optimal",
+    "selected_stations": [
+     3,
+     27,
+     36,
+     64,
+     98,
+     128,
+     137,
+     177,
+     181,
+     261
+    ],
+    "objective": 222488.96020000003,
+    "lb": 222488.96020000003,
+    "ub": 222490.34954070498,
+    "gap": 6.244537723122696e-06,
+    "runtime_ms": 5675.833791989135,
+    "solver_info": "HiGHS (scipy 1.18.1); 4101 biến, 3784 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 80.0,
+    "guarantee": "optimal"
+   },
+   "covered": 0.756492154530901,
+   "double": 0.1091872983055079,
+   "jaccard_sum": 0.7543384015515463
+  },
+  {
+   "variant": "β = 0,3",
+   "method": "greedy",
+   "result": {
+    "status": "feasible",
+    "selected_stations": [
+     14,
+     20,
+     41,
+     59,
+     64,
+     80,
+     175,
+     200,
+     261,
+     271
+    ],
+    "objective": 235501.37491999997,
+    "lb": 235501.37491999997,
+    "ub": 325217.49315419316,
+    "gap": 0.3809579382059652,
+    "runtime_ms": 17.518666994874366,
+    "solver_info": "greedy-budget(seed=0)",
+    "stop_reason": "no_candidate",
+    "total_cost": 80.0,
+    "guarantee": "1-1/sqrt(e)"
+   },
+   "covered": 0.706523556786337,
+   "double": 0.3140418140774262,
+   "jaccard_sum": 2.1338704956480283
+  },
+  {
+   "variant": "β = 0,3",
+   "method": "milp",
+   "result": {
+    "status": "optimal",
+    "selected_stations": [
+     4,
+     27,
+     36,
+     64,
+     80,
+     128,
+     137,
+     175,
+     177,
+     261
+    ],
+    "objective": 240917.5002,
+    "lb": 240917.5002,
+    "ub": 240917.50020000234,
+    "gap": 9.664330879267094e-15,
+    "runtime_ms": 8160.37833300652,
+    "solver_info": "HiGHS (scipy 1.18.1); 7883 biến, 7566 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 80.0,
+    "guarantee": "optimal"
+   },
+   "covered": 0.7203612590510402,
+   "double": 0.32930130220258924,
+   "jaccard_sum": 2.308749938053864
+  },
+  {
+   "variant": "ρ = 20%",
+   "method": "milp",
+   "result": {
+    "status": "feasible",
+    "selected_stations": [
+     27,
+     36,
+     59,
+     64,
+     80,
+     128,
+     137,
+     177,
+     182,
+     261
+    ],
+    "objective": 219305.78939999998,
+    "lb": 219305.78939999998,
+    "ub": 221049.02040832222,
+    "gap": 0.007948859959837615,
+    "runtime_ms": 120058.16741599119,
+    "solver_info": "HiGHS (scipy 1.18.1); 7883 biến, 7567 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "time_limit",
+    "total_cost": 79.0,
+    "guarantee": null
+   },
+   "covered": 0.7456689490353688,
+   "double": 0.20931936972288048,
+   "jaccard_sum": 1.3520381129318835
+  },
+  {
+   "variant": "λ = 5.000",
+   "method": "greedy",
+   "result": {
+    "status": "feasible",
+    "selected_stations": [
+     4,
+     11,
+     36,
+     59,
+     80,
+     142,
+     175,
+     200,
+     206,
+     280
+    ],
+    "objective": 210575.8032090664,
+    "lb": 210575.8032090664,
+    "ub": 279235.26802468183,
+    "gap": 0.3260558134851236,
+    "runtime_ms": 32.132334003108554,
+    "solver_info": "greedy-robust+local-search",
+    "stop_reason": "local_optimum",
+    "total_cost": 80.0,
+    "guarantee": null
+   },
+   "covered": 0.730514932369617,
+   "double": 0.1449126177078299,
+   "jaccard_sum": 0.8546194781867248
+  },
+  {
+   "variant": "λ = 5.000",
+   "method": "milp",
+   "result": {
+    "status": "optimal",
+    "selected_stations": [
+     3,
+     27,
+     36,
+     64,
+     98,
+     128,
+     137,
+     177,
+     181,
+     261
+    ],
+    "objective": 218717.2681922423,
+    "lb": 218717.2681922423,
+    "ub": 218732.23680017522,
+    "gap": 6.843816245800283e-05,
+    "runtime_ms": 58311.130625006626,
+    "solver_info": "HiGHS (scipy 1.18.1); 21182 biến, 20865 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "optimal",
+    "total_cost": 80.0,
+    "guarantee": "optimal"
+   },
+   "covered": 0.756492154530901,
+   "double": 0.1091872983055079,
+   "jaccard_sum": 0.7543384015515463
+  },
+  {
+   "variant": "λ = 50.000",
+   "method": "greedy",
+   "result": {
+    "status": "feasible",
+    "selected_stations": [
+     3,
+     6,
+     36,
+     59,
+     63,
+     80,
+     137,
+     177,
+     203,
+     206
+    ],
+    "objective": 191177.82285831522,
+    "lb": 191177.82285831522,
+    "ub": 284491.14769914816,
+    "gap": 0.48809701588655946,
+    "runtime_ms": 40.938833000836894,
+    "solver_info": "greedy-robust+local-search",
+    "stop_reason": "local_optimum",
+    "total_cost": 80.0,
+    "guarantee": null
+   },
+   "covered": 0.7139905419011605,
+   "double": 0.05859745367902921,
+   "jaccard_sum": 0.3762230728336958
+  },
+  {
+   "variant": "λ = 50.000",
+   "method": "milp",
+   "result": {
+    "status": "feasible",
+    "selected_stations": [
+     3,
+     11,
+     27,
+     32,
+     59,
+     71,
+     107,
+     261,
+     274
+    ],
+    "objective": 201482.49504662,
+    "lb": 201482.49504662,
+    "ub": 214058.30509494463,
+    "gap": 0.062416390294426256,
+    "runtime_ms": 120089.05887498986,
+    "solver_info": "HiGHS (scipy 1.18.1); 21182 biến, 20865 ràng buộc, 3782 nhóm ô",
+    "stop_reason": "time_limit",
+    "total_cost": 80.0,
+    "guarantee": null
+   },
+   "covered": 0.7152076499286828,
+   "double": 0.029818691906448393,
+   "jaccard_sum": 0.17728880706760047
+  }
+ ],
+ "outage": {
+  "selected": [
+   3,
+   11,
+   27,
+   36,
+   59,
+   71,
+   98,
+   137,
+   177,
+   202,
+   261,
+   271
+  ],
+  "relative_drop": [
+   0.16105735848480374,
+   0.11065887967379662,
+   0.10579905701137982,
+   0.08188497566705455,
+   0.07571935708096778,
+   0.06199511608441299,
+   0.05841095669233887,
+   0.048366719704416083,
+   0.04703401292857201,
+   0.046515733546688365,
+   0.041369989188142386,
+   0.026755468138001004
+  ],
+  "summary": {
+   "median": 0.06020303638837593,
+   "q1": 0.0469044430831011,
+   "q3": 0.08786349600313587,
+   "iqr": 0.040959052920034766,
+   "n": 12
+  }
+ }
+}

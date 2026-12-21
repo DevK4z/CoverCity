@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "covercity-core"
+version = "1.0.0"
+description = "Lõi thuật toán CoverCity: bao phủ cực đại có ngân sách, bền vững max-min"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "hypothesis", "networkx", "mypy", "mutmut>=3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/covercity_core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+branch = true
+source = ["covercity_core"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*"]
+ignore_missing_imports = true
+
+[tool.mutmut]
+source_paths = ["src/covercity_core/coverage.py"]
+pytest_add_cli_args_test_selection = ["tests/test_coverage.py", "tests/test_coverage_internals.py", "tests/test_properties.py"]
+also_copy = ["src/covercity_core", "tests"]

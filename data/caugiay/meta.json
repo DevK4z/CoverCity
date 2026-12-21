@@ -1,0 +1,51 @@
+{
+ "id": "caugiay",
+ "name": "Khu vực quận Cầu Giấy cũ, Hà Nội",
+ "service": "Trạm sạc xe điện",
+ "scenarios": {
+  "ngay_thuong": "Ngày thường",
+  "cuoi_tuan": "Cuối tuần",
+  "gio_cao_diem": "Giờ cao điểm"
+ },
+ "nominal": "ngay_thuong",
+ "wards_osm": {
+  "19335052": "Yên Hòa",
+  "19335053": "Cầu Giấy",
+  "19335054": "Nghĩa Đô"
+ },
+ "access_kmh": 10.0,
+ "speed_kmh": {
+  "motorway": 60,
+  "trunk": 40,
+  "primary": 30,
+  "secondary": 26,
+  "tertiary": 23,
+  "unclassified": 18,
+  "residential": 15,
+  "living_street": 12,
+  "service": 12
+ },
+ "scenario_alpha": {
+  "ngay_thuong": 0.35,
+  "cuoi_tuan": 0.35,
+  "gio_cao_diem": 0.45
+ },
+ "kernel_m": 300.0,
+ "base_cost": {
+  "parking": 6,
+  "fuel": 8,
+  "charging_station": 5,
+  "marketplace": 9,
+  "mall": 12,
+  "supermarket": 10,
+  "school": 9,
+  "university": 9,
+  "hospital": 11,
+  "clinic": 9,
+  "community_centre": 7,
+  "townhall": 8,
+  "park": 7,
+  "sports_centre": 8,
+  "bus_station": 8
+ }
+}

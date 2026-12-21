@@ -1,0 +1,15 @@
+.venv/
+node_modules/
+dist/
+.lake/
+mutants/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+*.tsbuildinfo
+*.osm.pbf
+*.tif
+.DS_Store
+benchmarks/results/*_smoke.*

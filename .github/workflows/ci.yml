@@ -1,0 +1,55 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e "./core[dev]" -e "./api[dev]"
+      - name: R1 và M6 – luật tĩnh
+        run: python scripts/check_rules.py
+      - name: Lõi – test và độ phủ nhánh
+        run: cd core && pytest -q --cov --cov-report=term-missing --cov-fail-under=85
+      - name: Lõi – mypy strict
+        run: cd core && mypy
+      - name: API – test và mypy strict
+        run: cd api && pytest -q && mypy
+      - name: Benchmark smoke
+        run: ./benchmarks/run_all.sh --smoke
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run build
+  lean:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: lean } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build và kiểm tra tiên đề
+        run: |
+          lake build 2>&1 | tee build.log
+          ! grep -q sorryAx build.log
+          test "$(grep -c 'depends on axioms' build.log)" -eq 6
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f api/Dockerfile -t covercity .
+      - run: |
+          docker run -d -p 8000:8000 --name c covercity
+          for i in $(seq 20); do curl -sf localhost:8000/api/health && exit 0; sleep 1; done
+          docker logs c; exit 1
