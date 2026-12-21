@@ -104,3 +104,20 @@ def test_custom_area(client):
     {"cells": [{"lon": 105, "lat": 21, "node": 0, "weights": [-1, 1]}]}])
 def test_bad_custom_area(client, change):
     assert client.post("/api/areas", json={**CUSTOM, **change}).status_code == 422
+
+
+def test_custom_areas_are_private_and_evicted(client):
+    ids = [client.post("/api/areas", json=CUSTOM).json()["id"] for _ in range(11)]
+    assert len(set(ids)) == 11
+    assert [a["id"] for a in client.get("/api/areas").json()] == ["caugiay"]
+    assert client.get(f"/api/areas/{ids[0]}").status_code == 404
+    assert client.get(f"/api/areas/{ids[-1]}").status_code == 200
+
+
+def test_busy_server_answers_503(monkeypatch):
+    from covercity_api import service as sv
+    monkeypatch.setattr(sv, "MAX_PARALLEL", 0)
+    monkeypatch.setattr(sv, "QUEUE_S", 0.01)
+    with TestClient(create_app(Path(__file__).parents[2] / "data")) as c:
+        r = c.post(f"{BASE}/optimize", json={"radius_s": 60, "budget": 10})
+        assert r.status_code == 503 and "bận" in r.json()["detail"] and r.headers["retry-after"]

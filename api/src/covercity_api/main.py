@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import schemas as sc
 from .report import build_pdf
-from .service import NotFound, Service
+from .service import Busy, NotFound, Service
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -33,13 +33,17 @@ def create_app(data_dir: Path | None = None, web_dir: Path | None = None) -> Fas
     def missing(_: Request, e: NotFound) -> JSONResponse:
         return JSONResponse({"detail": str(e)}, status_code=404)
 
+    @app.exception_handler(Busy)
+    def busy(_: Request, e: Busy) -> JSONResponse:
+        return JSONResponse({"detail": str(e)}, status_code=503, headers={"Retry-After": "30"})
+
     @api.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok", "version": __version__}
 
     @api.get("/areas")
     def areas() -> list[sc.AreaSummary]:
-        return [service.summary(a) for a in list(service.areas)]
+        return [service.summary(a) for a in service.public_areas()]
 
     @api.post("/areas", status_code=201)
     def add_area(area: sc.CustomArea) -> sc.AreaSummary:

@@ -97,15 +97,17 @@ def _from_stations(ds: Dataset, radius: float) -> tuple[IntArray, ...]:
     router = Router(ds.network.reverse())
     at_node = _cells_by_node(ds.grid.node)
     access = ds.grid.access_s.tolist()
-    cache: dict[int, dict[int, float]] = {}
-    out = []
-    for c in ds.candidates:
-        if c.node not in cache:
-            cache[c.node] = router.distances([(c.node, 0.0)], radius)
-        room = radius + EPS - c.access_s
-        out.append(np.array(sorted(
-            i for v, d in cache[c.node].items() if v in at_node
-            for i in at_node[v] if d + access[i] <= room), dtype=np.int64))
+    stations: dict[int, list[int]] = {}
+    for j, c in enumerate(ds.candidates):
+        stations.setdefault(c.node, []).append(j)
+    out: list[IntArray] = [np.empty(0, dtype=np.int64)] * len(ds.candidates)
+    # Mỗi nhãn Dijkstra chỉ sống trong một vòng lặp: giữ tất cả tốn hơn 1 GB khi R = 10 phút.
+    for node, js in stations.items():
+        near = [(d + access[i], i) for v, d in router.distances([(node, 0.0)], radius).items()
+                if v in at_node for i in at_node[v]]
+        for j in js:
+            room = radius + EPS - ds.candidates[j].access_s
+            out[j] = np.array(sorted(i for t, i in near if t <= room), dtype=np.int64)
     return tuple(out)
 
 

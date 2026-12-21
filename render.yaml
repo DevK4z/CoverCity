@@ -1,0 +1,11 @@
+# Render Blueprint: Dashboard → New → Blueprint → chọn repo này.
+services:
+  - type: web
+    name: covercity
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass  # chỉ triển khai khi CI xanh

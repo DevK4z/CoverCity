@@ -16,6 +16,12 @@ Hoặc bằng Docker: `docker build -f api/Dockerfile -t covercity . && docker r
 
 Dữ liệu đã đóng gói sẵn. Khi không có mạng, bản đồ chỉ thiếu ảnh nền OpenStreetMap; các chức năng khác vẫn chạy. Tài liệu API ở `/docs`. Muốn thử nạp khu vực khác, dùng `data/examples/khu-vuc-mau.json`.
 
+## Triển khai
+
+[`render.yaml`](render.yaml) chạy toàn bộ ứng dụng trên gói miễn phí của Render: **New → Blueprint**, chọn repo này, **Apply**. Mỗi lần push lên `main`, bản mới được triển khai sau khi CI xanh.
+
+Máy chủ giải tối đa hai bài cùng lúc, quá tải thì trả mã 503. Khu vực tự nạp chỉ mở được bằng mã ngẫu nhiên của nó, và mất khi máy chủ khởi động lại. Đã thử với 512 MB RAM và 0,5 CPU: bộ nhớ khoảng 300 MB, MILP chậm hơn rõ rệt.
+
 ## Kết quả chính
 
 Với $R$ = 3 phút, phần nhu cầu được phủ ở **kịch bản tồi nhất** (MILP, mọi nghiệm đều được chứng nhận tối ưu với gap ≤ 0,01%):
@@ -32,7 +38,7 @@ Với $R$ = 3 phút, phần nhu cầu được phủ ở **kịch bản tồi nh
 - **Mất một trạm.** Với 12 trạm, mất trạm trọng yếu nhất làm mục tiêu giảm 16,1%; trung vị là 6,0%.
 
 - **Độ chính xác (N2).** MILP và nhánh cận tự cài trùng vét cạn ở 800/800 phép thử. Tham lam có ngân sách đạt trung vị 1,00 và tệ nhất 0,68 lần tối ưu trên 200 bộ dữ liệu; cận lý thuyết là 0,393.
-- **Hiệu năng (R8).** Cắt bán kính và đổi cấu trúc dữ liệu làm bước tính vùng phục vụ nhanh hơn 48 lần (1.851 ms xuống 39 ms cho 40 trạm) với kết quả trùng khớp.
+- **Hiệu năng (R8).** Cắt bán kính và đổi cấu trúc dữ liệu làm bước tính vùng phục vụ nhanh hơn 46 lần (1.905 ms xuống 41 ms cho 40 trạm) với kết quả trùng khớp.
 - **Kiểm thử (R3).** Độ phủ của lõi trên 99% (đã tính nhánh). Mutation testing trên `coverage.py`: phát hiện **894/995 mutant (89,8%)**.
 
 Số liệu đầy đủ, cấu hình máy, trung vị và IQR nằm trong [`benchmarks/results/`](benchmarks/results/). Các kết quả này chỉ có giá trị trong phạm vi nêu ở [phần M5](docs/chung-minh.md#m5-phạm-vi-kết-luận): chi phí trạm, tốc độ đường và trọng số kịch bản là **giả định**, xem [`data/SOURCES.md`](data/SOURCES.md).

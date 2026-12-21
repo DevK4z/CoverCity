@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import json
+import secrets
 import threading
 from collections import OrderedDict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -21,9 +23,15 @@ from . import schemas as sc
 
 T = TypeVar("T")
 MAX_CUSTOM = 10
+MAX_PARALLEL = 2  # số bài tối ưu chạy cùng lúc
+QUEUE_S = 15.0
 
 
 class NotFound(LookupError):
+    pass
+
+
+class Busy(RuntimeError):
     pass
 
 
@@ -53,11 +61,12 @@ class Service:
     def __init__(self, data_dir: Path) -> None:
         self.areas: dict[str, Dataset] = {}
         self.boundaries: dict[str, dict[str, Any]] = {}
-        self.instances = _Cache(24)
+        self.instances = _Cache(6)
         self.results = _Cache(256)
-        self.routers = _Cache(4)
+        self.routers = _Cache(2)
         self.lock = threading.Lock()
-        self.custom = 0
+        self.custom: list[str] = []  # khu vực tự nạp, cũ nhất trước
+        self.slots = threading.BoundedSemaphore(MAX_PARALLEL)
         for folder in sorted(p for p in data_dir.iterdir() if (p / "meta.json").exists()):
             self.areas[folder.name] = load_dataset(folder)
             b = folder / "boundary.geojson"
@@ -68,6 +77,21 @@ class Service:
         if area_id not in self.areas:
             raise NotFound(f"Không có khu vực {area_id!r}")
         return self.areas[area_id]
+
+    def public_areas(self) -> list[str]:
+        """Khu vực tự nạp không nằm trong danh sách chung: chỉ người nạp biết mã của nó."""
+        with self.lock:
+            return [a for a in self.areas if a not in self.custom]
+
+    @contextmanager
+    def slot(self) -> Iterator[None]:
+        """Giữ một chỗ tính toán; quá tải thì báo bận thay vì xếp hàng vô hạn."""
+        if not self.slots.acquire(timeout=QUEUE_S):
+            raise Busy("Máy chủ đang bận giải bài khác. Hãy thử lại sau ít phút.")
+        try:
+            yield
+        finally:
+            self.slots.release()
 
     def add(self, a: sc.CustomArea) -> str:
         ns = len(a.scenarios)
@@ -88,10 +112,10 @@ class Service:
         ds = Dataset(RoadNetwork.from_edges(len(lon), a.edges, lon, lat), grid, cand,
                      {"name": a.name, "service": a.service, "scenarios": {s: s for s in a.scenarios}})
         with self.lock:
-            if self.custom >= MAX_CUSTOM:
-                raise ValidationError(f"Chỉ giữ tối đa {MAX_CUSTOM} khu vực tự nạp trong một phiên máy chủ")
-            self.custom += 1
-            area_id = f"custom-{self.custom}"
+            if len(self.custom) >= MAX_CUSTOM:
+                del self.areas[self.custom.pop(0)]
+            area_id = f"custom-{secrets.token_urlsafe(12)}"
+            self.custom.append(area_id)
             self.areas[area_id] = ds
         return area_id
 
@@ -119,7 +143,12 @@ class Service:
     def solve(self, area_id: str, q: sc.OptimizeIn, **override: Any) -> tuple[SolverConfig, SolveResult]:
         cfg = config(q, **override)
         inst = self.instance(area_id, q.radius_s)
-        return cfg, self.results.get((area_id, q.radius_s, q.method, cfg), lambda: solve(inst, cfg, q.method))
+
+        def compute() -> SolveResult:
+            with self.slot():
+                return solve(inst, cfg, q.method)
+
+        return cfg, self.results.get((area_id, q.radius_s, q.method, cfg), compute)
 
     def optimize(self, area_id: str, q: sc.OptimizeIn, **override: Any) -> sc.OptimizeOut:
         cfg, r = self.solve(area_id, q, **override)
@@ -148,7 +177,12 @@ class Service:
         cfg = config(q)
         inst = self.instance(area_id, q.radius_s)
         key = (area_id, q.radius_s, q.method, cfg, tuple(budgets))
-        return self.results.get(key, lambda: budget_curve(inst, cfg, budgets, q.method))
+
+        def compute() -> list[CurvePoint]:
+            with self.slot():
+                return budget_curve(inst, cfg, budgets, q.method)
+
+        return self.results.get(key, compute)
 
     def service_areas(self, area_id: str, radius_s: float) -> sc.ServiceAreasOut:
         inst = self.instance(area_id, radius_s)
