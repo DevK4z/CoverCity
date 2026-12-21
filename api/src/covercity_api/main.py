@@ -1,8 +1,6 @@
 """Ứng dụng FastAPI."""
 from __future__ import annotations
 
-import csv
-import io
 import os
 from pathlib import Path
 
@@ -13,7 +11,6 @@ from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from . import schemas as sc
-from .report import build_pdf
 from .service import Busy, NotFound, Service
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -71,33 +68,16 @@ def create_app(data_dir: Path | None = None, web_dir: Path | None = None) -> Fas
 
     @api.post("/areas/{area_id}/curve")
     def curve(area_id: str, q: sc.CurveIn) -> list[sc.CurvePointOut]:
-        return [sc.CurvePointOut(budget=p.budget, n_stations=p.n_stations, coverage=list(p.coverage),
-                                 result=sc.SolveOut(**p.result.to_dict()))
-                for p in service.curve(area_id, q, q.budgets)]
+        return service.curve_out(area_id, q)
 
     @api.post("/areas/{area_id}/export.csv")
     def export_csv(area_id: str, q: sc.OptimizeIn) -> Response:
-        ds = service.area(area_id)
-        inst = service.instance(area_id, q.radius_s)
-        _, r = service.solve(area_id, q)
-        buf = io.StringIO()
-        w = csv.writer(buf)
-        w.writerow(["id", "name", "kind", "lon", "lat", "cost", *(f"demand_{s}" for s in inst.scenarios)])
-        for j in r.selected_stations:
-            c = ds.candidates[j]
-            # Tên lấy từ dữ liệu ngoài: chặn ô bắt đầu bằng ký tự công thức của bảng tính.
-            name = "'" + c.name if c.name[:1] in ("=", "+", "-", "@") else c.name
-            w.writerow([j, name, c.kind, c.lon, c.lat, c.cost,
-                        *(f"{v:.1f}" for v in inst.weights[:, inst.covers[j]].sum(axis=1))])
-        return Response("\ufeff" + buf.getvalue(), media_type="text/csv; charset=utf-8",
+        return Response(service.csv(area_id, q), media_type="text/csv; charset=utf-8",
                         headers={"Content-Disposition": 'attachment; filename="covercity.csv"'})
 
     @api.post("/areas/{area_id}/report.pdf")
     def report(area_id: str, q: sc.OptimizeIn) -> Response:
-        cmp = service.compare(area_id, q)
-        quick = q.model_copy(update={"method": "greedy", "min_double_fraction": 0.0})
-        curve = service.curve(area_id, quick, [q.budget * k / 6 for k in range(10)])
-        return Response(build_pdf(service.detail(area_id), q, cmp, curve), media_type="application/pdf",
+        return Response(service.pdf(area_id, q), media_type="application/pdf",
                         headers={"Content-Disposition": 'attachment; filename="bao-cao-covercity.pdf"'})
 
     app.include_router(api)

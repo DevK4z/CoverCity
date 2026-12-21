@@ -1,6 +1,6 @@
 import { StrictMode, useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { api, save, type Area, type AreaSummary, type Comparison, type CurvePoint, type Isochrone, type Method, type Query, type Solution, type Solve } from "./api";
+import { api, IN_BROWSER, save, type Area, type AreaSummary, type Comparison, type CurvePoint, type Isochrone, type Method, type Query, type Solution, type Solve } from "./api";
 import { CompareChart, CurveChart } from "./Charts";
 import { duration, int, kindLetter, kindName, minutes, pct, points } from "./format";
 import { COVER, MapView, rampColors, type Layer } from "./MapView";
@@ -72,7 +72,7 @@ function App() {
     const a = await api.area(id, s);
     if (s.aborted) return;
     const query = { ...START, budget: a.id.startsWith("custom") ? Math.round(a.candidates.reduce((t, c) => t + c.cost, 0) / 3) : START.budget };
-    setArea(a); setQ(query); setSolution(null); setComparison(null); setCurve(null); setFocus(null); setScenario(0);
+    setArea(a); setQ(query); setSolution(null); setComparison(null); setCurve(null); setFocus(null); setScenario(0); setTab("plan");
     const r = await api.optimize(id, query, s);
     if (!s.aborted) { setSolution(r); setRan(query); }
   }), [run]);
@@ -107,7 +107,7 @@ function App() {
   if (!area) return (
     <main className="empty">
       <h1>CoverCity</h1>
-      {error ? <><p role="alert">{error}</p><button className="primary" onClick={() => location.reload()}>Thử lại</button></> : <p>Đang nạp bản đồ…</p>}
+      {error ? <><p role="alert">{error}</p><button className="primary" onClick={() => location.reload()}>Thử lại</button></> : <><p>Đang nạp bản đồ…</p>{IN_BROWSER && <p className="hint">Lần đầu cần tải bộ tính toán Python về trình duyệt, có thể mất khoảng một phút tùy đường truyền.</p>}</>}
     </main>);
 
   const names = Object.values(area.scenarios);

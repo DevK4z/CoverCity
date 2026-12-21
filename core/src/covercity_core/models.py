@@ -55,15 +55,15 @@ class RoadNetwork:
         order = np.argsort(src, kind="stable")
         dst = np.array([e[1] for e in edges], dtype=np.int64)[order]
         w = np.array([e[2] for e in edges], dtype=np.float64)[order]
-        indptr = np.concatenate([[0], np.cumsum(np.bincount(src, minlength=n))]).astype(np.int64)
+        indptr = np.concatenate([[0], np.cumsum(np.bincount(src.astype(np.intp), minlength=n))]).astype(np.int64)
         zero = np.zeros(n, dtype=np.float64)
         return cls(indptr, dst, w, zero if lon is None else lon, zero if lat is None else lat)
 
     def reverse(self) -> RoadNetwork:
         """Đồ thị chuyển vị: d_rev(a, b) = d(b, a)."""
-        src = np.repeat(np.arange(self.n_nodes, dtype=np.int64), np.diff(self.indptr))
+        src = np.repeat(np.arange(self.n_nodes, dtype=np.int64), np.diff(self.indptr).astype(np.intp))
         order = np.argsort(self.indices, kind="stable")
-        counts = np.bincount(self.indices, minlength=self.n_nodes)
+        counts = np.bincount(self.indices.astype(np.intp), minlength=self.n_nodes)
         indptr = np.concatenate([[0], np.cumsum(counts)]).astype(np.int64)
         return RoadNetwork(indptr, src[order], self.weights[order], self.lon, self.lat)
 

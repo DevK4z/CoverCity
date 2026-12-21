@@ -1,6 +1,8 @@
 """Trạng thái ứng dụng: khu vực đã nạp và bộ nhớ đệm kết quả."""
 from __future__ import annotations
 
+import csv
+import io
 import json
 import secrets
 import threading
@@ -93,7 +95,7 @@ class Service:
         finally:
             self.slots.release()
 
-    def add(self, a: sc.CustomArea) -> str:
+    def add(self, a: sc.CustomArea, area_id: str | None = None) -> str:
         ns = len(a.scenarios)
         if len(set(a.scenarios)) != ns:
             raise ValidationError("Tên kịch bản bị trùng")
@@ -114,7 +116,7 @@ class Service:
         with self.lock:
             if len(self.custom) >= MAX_CUSTOM:
                 del self.areas[self.custom.pop(0)]
-            area_id = f"custom-{secrets.token_urlsafe(12)}"
+            area_id = area_id or f"custom-{secrets.token_urlsafe(12)}"
             self.custom.append(area_id)
             self.areas[area_id] = ds
         return area_id
@@ -183,6 +185,34 @@ class Service:
                 return budget_curve(inst, cfg, budgets, q.method)
 
         return self.results.get(key, compute)
+
+    def curve_out(self, area_id: str, q: sc.CurveIn) -> list[sc.CurvePointOut]:
+        return [sc.CurvePointOut(budget=p.budget, n_stations=p.n_stations, coverage=list(p.coverage),
+                                 result=sc.SolveOut(**p.result.to_dict()))
+                for p in self.curve(area_id, q, q.budgets)]
+
+    def csv(self, area_id: str, q: sc.OptimizeIn) -> str:
+        ds = self.area(area_id)
+        inst = self.instance(area_id, q.radius_s)
+        _, r = self.solve(area_id, q)
+        buf = io.StringIO()
+        w = csv.writer(buf)
+        w.writerow(["id", "name", "kind", "lon", "lat", "cost", *(f"demand_{s}" for s in inst.scenarios)])
+        for j in r.selected_stations:
+            c = ds.candidates[j]
+            # Tên lấy từ dữ liệu ngoài: chặn ô bắt đầu bằng ký tự công thức của bảng tính.
+            name = "'" + c.name if c.name[:1] in ("=", "+", "-", "@") else c.name
+            w.writerow([j, name, c.kind, c.lon, c.lat, c.cost,
+                        *(f"{v:.1f}" for v in inst.weights[:, inst.covers[j]].sum(axis=1))])
+        return "\ufeff" + buf.getvalue()
+
+    def pdf(self, area_id: str, q: sc.OptimizeIn) -> bytes:
+        from .report import build_pdf  # nạp trễ: bản chạy trong trình duyệt chỉ tải ReportLab khi cần
+
+        comparison = self.compare(area_id, q)
+        quick = q.model_copy(update={"method": "greedy", "min_double_fraction": 0.0})
+        curve = self.curve(area_id, quick, [q.budget * k / 6 for k in range(10)])
+        return build_pdf(self.detail(area_id), q, comparison, curve)
 
     def service_areas(self, area_id: str, radius_s: float) -> sc.ServiceAreasOut:
         inst = self.instance(area_id, radius_s)

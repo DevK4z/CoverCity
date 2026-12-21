@@ -13,3 +13,4 @@ __pycache__/
 *.tif
 .DS_Store
 benchmarks/results/*_smoke.*
+frontend/public/covercity.zip

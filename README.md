@@ -1,5 +1,7 @@
 # CoverCity
 
+**Dùng thử: https://devk4z.github.io/CoverCity/**
+
 Chọn vị trí đặt trạm dịch vụ đô thị sao cho nhiều người tới được một trạm trong thời gian $R$ nhất, dưới ngân sách $B$, kể cả khi nhu cầu thay đổi theo kịch bản. Ca nghiên cứu là **trạm sạc xe điện ở khu vực quận Cầu Giấy cũ, Hà Nội**: 6.180 ô nhu cầu, 318 vị trí ứng viên, mạng đường 50.938 nút.
 
 Đề tài 40, học phần Toán rời rạc, Trường Đại học Việt Nhật, ĐHQGHN.
@@ -18,7 +20,9 @@ Dữ liệu đã đóng gói sẵn. Khi không có mạng, bản đồ chỉ thi
 
 ## Triển khai
 
-[`render.yaml`](render.yaml) chạy toàn bộ ứng dụng trên gói miễn phí của Render: **New → Blueprint**, chọn repo này, **Apply**. Mỗi lần push lên `main`, bản mới được triển khai sau khi CI xanh.
+**GitHub Pages (đang dùng).** Không có máy chủ: `pages.yml` đóng gói `core/` và `api/` rồi chạy nguyên mã Python đó trong Web Worker bằng [Pyodide](https://pyodide.org). `api/tests/test_local.py` kiểm tra lối gọi này trùng REST API. Khu vực tự nạp không rời khỏi máy người dùng. Lần mở đầu cần tải Python, NumPy, SciPy từ jsDelivr; xuất PDF tải thêm ReportLab từ PyPI.
+
+**Render (tùy chọn, có máy chủ).** [`render.yaml`](render.yaml) chạy toàn bộ ứng dụng trên gói miễn phí của Render: **New → Blueprint**, chọn repo này, **Apply**. Mỗi lần push lên `main`, bản mới được triển khai sau khi CI xanh.
 
 Máy chủ giải tối đa hai bài cùng lúc, quá tải thì trả mã 503. Khu vực tự nạp chỉ mở được bằng mã ngẫu nhiên của nó, và mất khi máy chủ khởi động lại. Đã thử với 512 MB RAM và 0,5 CPU: bộ nhớ khoảng 300 MB, MILP chậm hơn rõ rệt.
 

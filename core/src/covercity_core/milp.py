@@ -57,7 +57,7 @@ def group_cells(inst: CoverageInstance) -> tuple[list[tuple[int, ...]], FloatArr
     w = np.zeros((len(inst.scenarios), len(index)), dtype=np.float64)
     used = where >= 0
     for s in range(len(inst.scenarios)):
-        w[s] = np.bincount(where[used], inst.weights[s, used], minlength=len(index))
+        w[s] = np.bincount(where[used].astype(np.intp), inst.weights[s, used], minlength=len(index))
     return list(index), w
 
 

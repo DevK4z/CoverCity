@@ -30,7 +30,11 @@ export interface Query {
   method: Method; overlap_penalty: number; double_bonus: number; min_double_fraction: number; time_limit_s: number;
 }
 
+/** Bản GitHub Pages không có máy chủ: cùng mã Python chạy trong Web Worker (Pyodide). */
+export const IN_BROWSER = import.meta.env.VITE_IN_BROWSER === "1";
+
 async function request(path: string, body?: unknown, signal?: AbortSignal): Promise<Response> {
+  if (IN_BROWSER) return (await import("./local")).localRequest(path, body, signal);
   let r: Response;
   try {
     r = await fetch(`/api${path}`, body === undefined ? { signal } : {
