@@ -18,3 +18,5 @@ export const KINDS: Record<string, [string, string]> = {
 };
 export const kindName = (k: string) => KINDS[k]?.[0] ?? k;
 export const kindLetter = (k: string) => KINDS[k]?.[1] ?? "•";
+/** Bỏ mã OSM ở cuối tên (vd. "Bãi đỗ xe chưa có tên (n123)") cho dễ đọc. */
+export const placeName = (s: string) => s.replace(/\s*\((?:n|w|r)\d+\)$/, "");
